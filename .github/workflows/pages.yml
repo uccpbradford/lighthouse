@@ -48,6 +48,10 @@ jobs:
 
       - name: Check out the site
         uses: actions/checkout@v7
+        with:
+          # The full history, so the sitemap can date each page by its
+          # last commit (enableGitInfo in hugo.toml).
+          fetch-depth: 0
 
       - name: Set up GitHub Pages
         uses: actions/configure-pages@v6

@@ -1,6 +1,7 @@
 +++
 title = 'Privacy Policy'
 url = '/privacy-policy/'
+description = 'How UCCP Bradford Church collects, uses and protects your personal information, on our website and in the Bradford Connect app.'
 +++
 
 <!--

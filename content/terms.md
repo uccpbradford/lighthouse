@@ -1,6 +1,7 @@
 +++
 title = 'Terms of Use'
 url = '/terms/'
+description = 'The rules for using the UCCP Bradford Church website.'
 +++
 
 <!--

@@ -1,0 +1,77 @@
+{{- /*
+  The church's details in schema.org form, so search engines can show
+  them (address, map, phone, worship times). Built from hugo.toml and
+  data/worship.toml, so it stays in step with the rest of the site.
+*/ -}}
+{{- $c := site.Params.contact -}}
+{{- $church := printf "%s#church" site.BaseURL -}}
+
+{{- /* Worship times as 24-hour "HH:MM:00", from "6:00" + "PM". */ -}}
+{{- $events := slice -}}
+{{- $times := slice -}}
+{{- range hugo.Data.worship.sunday -}}
+  {{- $times = $times | append (dict "name" .name "day" "Sunday" "time" .time "period" .period) -}}
+{{- end -}}
+{{- with hugo.Data.worship.midweek -}}
+  {{- $parts := split .time " " -}}
+  {{- $times = $times | append (dict "name" .name "day" .day "time" (index $parts 0) "period" (index $parts 1)) -}}
+{{- end -}}
+{{- range $times -}}
+  {{- $hm := split .time ":" -}}
+  {{- $hour := int (index $hm 0) -}}
+  {{- if and (eq .period "PM") (lt $hour 12) }}{{ $hour = add $hour 12 }}{{ end -}}
+  {{- if and (eq .period "AM") (eq $hour 12) }}{{ $hour = 0 }}{{ end -}}
+  {{- $events = $events | append (dict
+    "@type" "Event"
+    "name" .name
+    "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+    "eventSchedule" (dict
+      "@type" "Schedule"
+      "byDay" (printf "https://schema.org/%s" .day)
+      "startTime" (printf "%02d:%s:00" $hour (index $hm 1))
+      "repeatFrequency" "P1W"
+      "scheduleTimezone" "Asia/Manila"
+    )
+    "location" (dict "@id" $church)
+    "organizer" (dict "@id" $church)
+  ) -}}
+{{- end -}}
+
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@graph" (slice
+    (dict
+      "@type" "WebSite"
+      "@id" (printf "%s#website" site.BaseURL)
+      "name" site.Params.fullName
+      "alternateName" site.Title
+      "url" site.BaseURL
+      "inLanguage" "en-PH"
+    )
+    (dict
+      "@type" "Church"
+      "@id" $church
+      "name" site.Params.fullName
+      "alternateName" site.Title
+      "slogan" site.Params.mission
+      "description" site.Params.description
+      "url" site.BaseURL
+      "logo" ("images/icon-512.png" | absURL)
+      "image" (site.Params.shareImage | absURL)
+      "telephone" (strings.TrimPrefix "tel:" $c.phoneLink)
+      "address" (dict
+        "@type" "PostalAddress"
+        "streetAddress" $c.street
+        "addressLocality" $c.city
+        "postalCode" $c.postalCode
+        "addressCountry" $c.country
+      )
+      "geo" (dict "@type" "GeoCoordinates" "latitude" $c.latitude "longitude" $c.longitude)
+      "hasMap" (printf "https://www.google.com/maps/search/?api=1&query=%v,%v" $c.latitude $c.longitude)
+      "sameAs" (slice $c.facebook)
+      "parentOrganization" (dict "@type" "Organization" "name" "United Church of Christ in the Philippines")
+      "event" $events
+    )
+  )
+-}}
+<script type="application/ld+json">{{ $data | jsonify (dict "indent" "  ") | safeJS }}</script>

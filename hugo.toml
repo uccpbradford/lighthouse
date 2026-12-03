@@ -1,17 +1,33 @@
 baseURL = 'https://uccpbradford.org/'
-locale = 'en-us'
+locale = 'en-ph'
 title = 'UCCP Bradford'
 
-# The site has no tags or categories.
-disableKinds = ['taxonomy', 'term']
+# The site has no tags, categories or RSS feed.
+disableKinds = ['taxonomy', 'term', 'rss']
+
+# Write robots.txt (layouts/robots.txt), which points to the sitemap.
+enableRobotsTXT = true
+
+# Date each page in the sitemap by its last git commit.
+enableGitInfo = true
 
 [params]
   mission = 'Seeking the lost, serving the least'
+  # For search engines and link previews.
+  fullName = 'UCCP Bradford Church'
+  homeTitle = 'UCCP Bradford Church – Cebu City'
+  description = 'UCCP Bradford Church in Cebu City is a church of the United Church of Christ in the Philippines. Sunday worship in English and Cebuano, from 6 AM to 6 PM.'
+  shareImage = 'images/share.png'
 
 [params.contact]
   phone = '(032) 255 1266'
   phoneLink = 'tel:+63322551266'
   address = '#85 Osmeña Blvd, Cebu City, Philippines, 6000'
+  # The same address in parts, for search engines.
+  street = '85 Osmeña Blvd'
+  city = 'Cebu City'
+  postalCode = '6000'
+  country = 'PH'
   # The church's GPS location, for the "Get directions" button.
   latitude = 10.305831263426
   longitude = 123.894904948
