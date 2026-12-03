@@ -126,26 +126,43 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   text-decoration: none;
+}
+
+/* The logo is 198 by 443, so 36 wide by 80 high keeps its shape. */
+.brand img {
+  flex: none;
+  width: 36px;
+  height: 80px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-title {
   color: var(--primary-600);
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 30px;
+  line-height: 36px;
   font-weight: 700;
   letter-spacing: -0.025em;
 }
 
-/* The logo is 198 by 443, as in the app's menu. */
-.brand img {
-  width: 22px;
-  height: 49px;
+.brand-mission {
+  color: var(--text-500);
+  font-size: 16px;
+  line-height: 24px;
+  font-style: italic;
 }
 
 .site-nav a {
@@ -246,6 +263,25 @@ main {
 }
 
 @media (max-width: 480px) {
+  .brand {
+    gap: 12px;
+  }
+
+  .brand img {
+    width: 27px;
+    height: 60px;
+  }
+
+  .brand-title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .brand-mission {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
   .hero .wrap {
     flex-direction: column;
     align-items: flex-start;

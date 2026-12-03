@@ -1,3 +1,6 @@
 baseURL = 'https://uccpbradford.org/'
 locale = 'en-us'
 title = 'UCCP Bradford'
+
+[params]
+  mission = 'Seeking the lost, serving the least'
