@@ -28,6 +28,22 @@
       </div>
     </section>
   {{ end }}
+  {{ with site.Params.app }}
+    <section class="app-promo" aria-labelledby="app-title">
+      <div class="wrap">
+        <img class="app-icon" src="{{ "apple-touch-icon.png" | relURL }}" alt="" width="88" height="88">
+        <p class="eyebrow">{{ .name }} app</p>
+        <h2 id="app-title">Stay connected with your church</h2>
+        <p class="app-text">
+          See church events, watch our live worship from Facebook, keep your member profile up to
+          date, and get news from the church on your phone.
+        </p>
+        <a class="store-badge" href="{{ .googlePlay }}" target="_blank" rel="noopener">
+          <img src="{{ "images/google-play-badge.png" | relURL }}" alt="Get it on Google Play" width="646" height="250">
+        </a>
+      </div>
+    </section>
+  {{ end }}
   {{ with .Content }}
     <div class="wrap content">{{ . }}</div>
   {{ end }}

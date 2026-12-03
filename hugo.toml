@@ -27,3 +27,8 @@ disableKinds = ['taxonomy', 'term']
   name = 'Contact'
   pageRef = '/contact'
   weight = 20
+
+# The Bradford Connect app, shown on the home page.
+[params.app]
+  name = 'Bradford Connect'
+  googlePlay = 'https://play.google.com/store/apps/details?id=org.uccpbradford.connect'
