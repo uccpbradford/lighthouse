@@ -1,0 +1,32 @@
+# Worship times shown on the home page.
+# From the church's service times photo on Facebook (December 2026).
+
+[[sunday]]
+time = '6:00'
+period = 'AM'
+name = 'Early Morning English Worship'
+
+[[sunday]]
+time = '7:30'
+period = 'AM'
+name = 'Morning English Worship'
+
+[[sunday]]
+time = '9:45'
+period = 'AM'
+name = 'Cebuano Worship'
+
+[[sunday]]
+time = '3:00'
+period = 'PM'
+name = 'Contemporary Praise & Worship'
+
+[[sunday]]
+time = '6:00'
+period = 'PM'
+name = 'Evening English Worship'
+
+[midweek]
+day = 'Wednesday'
+time = '6:00 PM'
+name = 'Midweek Service'
