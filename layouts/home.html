@@ -38,11 +38,54 @@
           See church events, watch our live worship from Facebook, keep your member profile up to
           date, and get news from the church on your phone.
         </p>
-        <a class="store-badge" href="{{ .googlePlay }}" target="_blank" rel="noopener">
-          <img src="{{ "images/google-play-badge.png" | relURL }}" alt="Get it on Google Play" width="646" height="250">
-        </a>
+        {{- $app := . }}
+        <div class="store-badges">
+          {{- range slice
+            (dict "store" "Google Play" "link" .googlePlay "image" "images/google-play-badge.png" "alt" "Get it on Google Play" "width" 568 "height" 170)
+            (dict "store" "the App Store" "link" .appStore "image" "images/app-store-badge.svg" "alt" "Download on the App Store" "width" 120 "height" 40)
+          }}
+            {{- if or $app.comingSoon (not .link) }}
+          <button type="button" class="store-badge" data-coming-soon="{{ .store }}">
+            <img src="{{ .image | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}">
+          </button>
+            {{- else }}
+          <a class="store-badge" href="{{ .link }}" target="_blank" rel="noopener">
+            <img src="{{ .image | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}">
+          </a>
+            {{- end }}
+          {{- end }}
+        </div>
       </div>
     </section>
+
+    {{- /* The "Coming soon" message. form method="dialog" closes it even
+           without JavaScript; coming-soon.js opens it. */}}
+    <dialog class="coming-soon" id="coming-soon" aria-labelledby="coming-soon-title" tabindex="-1">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </form>
+      <img class="app-icon" src="{{ "apple-touch-icon.png" | relURL }}" alt="" width="72" height="72">
+      <p class="eyebrow">{{ .name }}</p>
+      <h2 id="coming-soon-title">Coming soon</h2>
+      <p>
+        Our app is almost ready. It will be on <strong data-store-name>Google Play and the App Store</strong>
+        soon.
+      </p>
+      {{ with site.Params.contact.facebook }}
+        <p class="dialog-note">
+          Follow our <a href="{{ . }}" target="_blank" rel="noopener">Facebook page</a> to hear when
+          it launches.
+        </p>
+      {{ end }}
+      <form method="dialog">
+        <button class="button">Okay</button>
+      </form>
+    </dialog>
+    {{ with resources.Get "js/coming-soon.js" | minify | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{ end }}
   {{ end }}
   {{ with .Content }}
     <div class="wrap content">{{ . }}</div>

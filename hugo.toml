@@ -32,3 +32,8 @@ disableKinds = ['taxonomy', 'term']
 [params.app]
   name = 'Bradford Connect'
   googlePlay = 'https://play.google.com/store/apps/details?id=org.uccpbradford.connect'
+  # Fill in once the iPhone app is on the App Store.
+  appStore = ''
+  # While true, both store badges show a "Coming soon" message instead
+  # of opening the stores. Set to false when the app is published.
+  comingSoon = true
