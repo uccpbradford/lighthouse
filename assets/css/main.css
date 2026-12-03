@@ -5,6 +5,8 @@
  */
 
 :root {
+  /* Follow the device, unless the visitor picked light or dark with the
+     theme button (data-theme on <html>, set in theme-head.html). */
   color-scheme: light dark;
 
   /* The three colors of the church logo. The same in light and dark. */
@@ -12,39 +14,32 @@
   --logo-blue: #3174b8;
   --logo-green: #8fc660;
 
-  /* Light mode */
-  --primary-600: #3275b9;
-  --primary-700: #1d62a5;
-  --text-900: #262627;
-  --text-700: #525252;
-  --text-500: #8c8c8c;
-  --outline-100: #f3f3f3;
-  --page: #ffffff;   /* background.s0 */
-  --tint: #f6f6f6;   /* background.s50 */
+  /* Each color is light-dark(light mode, dark mode). */
+  --primary-600: light-dark(#3275b9, #599ce3);
+  --primary-700: light-dark(#1d62a5, #6caff8);
+  --text-900: light-dark(#262627, #f5f5f5);
+  --text-700: light-dark(#525252, #dbdbdc);
+  --text-500: light-dark(#8c8c8c, #a3a3a3);
+  --outline-100: light-dark(#f3f3f3, #272624);
+  --outline-200: light-dark(#e6e6e6, #414141);
+  --page: light-dark(#ffffff, #121212);   /* background.s0 */
+  --tint: light-dark(#f6f6f6, #272625);   /* background.s50 */
 
   /* Warm tones for the worship band. Not from the app. */
-  --warm: #fbf7ec;
-  --warm-line: #efe6cf;
-  --gold: #9a7014;
+  --warm: light-dark(#fbf7ec, #1a1712);
+  --warm-line: light-dark(#efe6cf, #2e2920);
+  --gold: light-dark(#9a7014, #f3d583);
 
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --radius-sm: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary-600: #599ce3;
-    --primary-700: #6caff8;
-    --text-900: #f5f5f5;
-    --text-700: #dbdbdc;
-    --text-500: #a3a3a3;
-    --outline-100: #272624;
-    --page: #121212;
-    --tint: #272625;
-    --warm: #1a1712;
-    --warm-line: #2e2920;
-    --gold: #f3d583;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -186,6 +181,65 @@ h3 {
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   background: var(--tint);
+}
+
+/* The theme button: a round button, as in the app's header. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--outline-200);
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--text-900);
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  background: var(--tint);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--primary-600);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Show only the icon for the current choice. */
+.theme-toggle [data-icon] {
+  display: none;
+}
+
+.theme-toggle[data-mode="system"] [data-icon="system"],
+.theme-toggle[data-mode="light"] [data-icon="light"],
+.theme-toggle[data-mode="dark"] [data-icon="dark"] {
+  display: block;
 }
 
 /* Main */

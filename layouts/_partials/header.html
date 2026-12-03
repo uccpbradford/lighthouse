@@ -8,8 +8,25 @@
         {{ with site.Params.mission }}<span class="brand-mission">{{ . }}</span>{{ end }}
       </span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
-    </nav>
+    <div class="header-actions">
+      <nav class="site-nav" aria-label="Main">
+        <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+      </nav>
+      {{- /* Hidden until theme.js runs, as it does nothing without it.
+             The icons are the app's (LineIcons.ThemeSystem, Light, Dark). */}}
+      <button type="button" class="theme-toggle" data-mode="system" aria-label="Theme: System" hidden>
+        <svg data-icon="system" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path class="filled" d="M12 3a9 9 0 0 1 0 18Z" />
+        </svg>
+        <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>

@@ -38,6 +38,9 @@ looks after questions about personal information.
 The website does not ask you for any personal information. It has no sign-in, no forms, no
 advertising, and no tracking or analytics tools. It does not set cookies.
 
+If you pick light or dark mode with the theme button, your browser remembers that choice on
+your device. It is never sent to us. Choosing "System" clears it.
+
 Like every website, the company that hosts it may keep short records of visits, such as your
 internet (IP) address, the page you asked for, and your browser type. These records are used
 to keep the website running and safe.
