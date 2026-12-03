@@ -156,16 +156,39 @@ h3 {
 }
 
 .brand-text {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 2px;
+}
+
+/* The three lines are as wide as the title. These two take no width of
+   their own (width: 0, min-width: 100%), and their words are spread out
+   to meet both ends. Their sizes keep them a little shorter than the
+   title, so they never need to wrap. */
+.brand-parent,
+.brand-mission {
+  width: 0;
+  min-width: 100%;
+  white-space: nowrap;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+/* "United Church of Christ in the Philippines", in the gold of the
+   worship band, as on the share picture. */
+.brand-parent {
+  color: var(--gold);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .brand-title {
   margin: 0;
   color: var(--primary-600);
-  font-size: 30px;
-  line-height: 36px;
+  font-size: 40px;
+  line-height: 44px;
   font-weight: 700;
   letter-spacing: -0.025em;
 }
@@ -173,7 +196,7 @@ h3 {
 .brand-mission {
   color: var(--text-500);
   font-size: 16px;
-  line-height: 24px;
+  line-height: 22px;
   font-style: italic;
 }
 
@@ -941,12 +964,36 @@ th {
   }
 
   .brand-title {
-    font-size: 22px;
-    line-height: 28px;
+    font-size: 32px;
+    line-height: 36px;
   }
 
   .brand-mission {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 13.5px;
+    line-height: 18px;
+  }
+
+  .brand-parent {
+    font-size: 8px;
+    line-height: 11px;
+  }
+}
+
+/* The smallest phones. */
+@media (max-width: 360px) {
+  .brand-title {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .brand-mission {
+    font-size: 10.5px;
+    line-height: 15px;
+  }
+
+  .brand-parent {
+    font-size: 6.6px;
+    line-height: 10px;
+    letter-spacing: 0;
   }
 }

@@ -13,6 +13,8 @@ enableGitInfo = true
 
 [params]
   mission = 'Seeking the lost, serving the least'
+  # Shown above the site name in the header.
+  denomination = 'United Church of Christ in the Philippines'
   # For search engines and link previews.
   fullName = 'UCCP Bradford Church'
   homeTitle = 'UCCP Bradford Church – Cebu City'
