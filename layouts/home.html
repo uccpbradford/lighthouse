@@ -1,4 +1,12 @@
 {{ define "main" }}
-  <h1>{{ site.Title }}</h1>
-  {{ .Content }}
+  <section class="hero">
+    <img class="hero-icon" src="{{ "favicon.svg" | relURL }}" alt="">
+    <div>
+      <h1>{{ site.Title }}</h1>
+      {{ with .Params.tagline }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </section>
+  {{ with .Content }}
+    <div class="card">{{ . }}</div>
+  {{ end }}
 {{ end }}

@@ -4,13 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#272625" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{ end }}
 </head>
 <body>
-  <header>
-    <a href="{{ "/" | relURL }}">{{ site.Title }}</a>
-  </header>
+  {{ partial "header.html" . }}
   <main>
-    {{ block "main" . }}{{ end }}
+    <div class="wrap">
+      {{ block "main" . }}{{ end }}
+    </div>
   </main>
   {{ partial "footer.html" . }}
 </body>

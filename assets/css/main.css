@@ -1,0 +1,267 @@
+/*
+ * The site's look, taken from the Bradford Connect app (../cornerstone).
+ * Colors come from the app's Palette.kt. Each name says which scale and
+ * step it is, so the two can be kept in step.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* The three colors of the church logo. The same in light and dark. */
+  --logo-yellow: #f8c547;
+  --logo-blue: #3174b8;
+  --logo-green: #8fc660;
+
+  /* Light mode */
+  --primary-600: #3275b9;
+  --primary-700: #1d62a5;
+  --text-900: #262627;
+  --text-700: #525252;
+  --text-500: #8c8c8c;
+  --outline-100: #f3f3f3;
+  --outline-200: #e6e6e6;
+  --page: #f6f6f6;   /* background.s50 */
+  --card: #ffffff;   /* background.s0 */
+  --on-primary: #fefeff;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-600: #599ce3;
+    --primary-700: #6caff8;
+    --text-900: #f5f5f5;
+    --text-700: #dbdbdc;
+    --text-500: #a3a3a3;
+    --outline-100: #272624;
+    --outline-200: #414141;
+    --page: #121212;
+    --card: #272625;
+    --on-primary: #171717;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text-700);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+a {
+  color: var(--primary-600);
+}
+
+a:hover {
+  color: var(--primary-700);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-900);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 36px;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 32px;
+  margin: 32px 0 12px;
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 28px;
+  margin: 24px 0 8px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* A thin band of the logo's three colors along the top of every page. */
+.logo-band {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--logo-yellow) 0 33.33%,
+    var(--logo-blue) 33.33% 66.66%,
+    var(--logo-green) 66.66% 100%
+  );
+}
+
+/* Header */
+
+.site-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--outline-100);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--primary-600);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* The logo is 198 by 443, as in the app's menu. */
+.brand img {
+  width: 22px;
+  height: 49px;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-900);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background: var(--page);
+}
+
+/* Main */
+
+main {
+  flex: 1;
+  padding: 24px 0 48px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--outline-200);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+/* Home: a welcome card in the logo's blue, with the app icon beside it. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+  padding: 32px 24px;
+  border-radius: 28px;
+  background: var(--logo-blue);
+  color: #fefeff;
+}
+
+.hero h1 {
+  color: #fefeff;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgb(254 254 255 / 0.9);
+}
+
+.hero-icon {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--outline-100);
+  background: var(--card);
+  color: var(--text-500);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 16px;
+}
+
+.site-footer a {
+  color: var(--text-700);
+}
+
+@media (max-width: 480px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-icon {
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+}
