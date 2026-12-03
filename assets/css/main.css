@@ -50,6 +50,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Links to a heading stop below the sticky header, not under it. */
+  scroll-padding-top: 160px;
 }
 
 body {
@@ -120,9 +122,14 @@ h3 {
 
 /* Header */
 
+/* The header stays at the top of the screen while the page scrolls. */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--page);
   border-bottom: 1px solid var(--outline-100);
+  box-shadow: 0 1px 8px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.5));
 }
 
 .site-header .wrap {
