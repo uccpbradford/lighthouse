@@ -5,7 +5,6 @@ url = '/terms/'
 
 <!--
 TODO before going live:
-- Fill in every [bracketed] gap.
 - Ask a lawyer in the Philippines to read this through.
 -->
 
@@ -20,9 +19,9 @@ do not agree, please do not use the website.
 This website is run by UCCP Bradford Church – Cebu ("UCCP Bradford", "we", "us", "our"), a
 local church of the United Church of Christ in the Philippines, in Cebu City.
 
-[Add the church's street address here.]
+Our address is #85 Osmeña Blvd, Cebu City, Philippines, 6000.
 
-You can contact us at [contact email].
+You can call us on [(032) 255 1266](tel:+63322551266).
 
 ## Using the website
 
@@ -101,4 +100,4 @@ will be dealt with by the courts of Cebu City.
 
 ## Contact us
 
-If you have a question about these terms, please contact us at [contact email].
+If you have a question about these terms, please call us on [(032) 255 1266](tel:+63322551266).
