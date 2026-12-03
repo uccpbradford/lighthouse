@@ -2,5 +2,28 @@ baseURL = 'https://uccpbradford.org/'
 locale = 'en-us'
 title = 'UCCP Bradford'
 
+# The site has no tags or categories.
+disableKinds = ['taxonomy', 'term']
+
 [params]
   mission = 'Seeking the lost, serving the least'
+
+[params.contact]
+  phone = '(032) 255 1266'
+  phoneLink = 'tel:+63322551266'
+  address = '#85 Osmeña Blvd, Cebu City, Philippines, 6000'
+  # The church's GPS location, for the "Get directions" button.
+  latitude = 10.305831263426
+  longitude = 123.894904948
+  messenger = 'https://m.me/UCCPBradford'
+  facebook = 'https://www.facebook.com/UCCPBradford/'
+
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 10
+
+[[menus.main]]
+  name = 'Contact'
+  pageRef = '/contact'
+  weight = 20

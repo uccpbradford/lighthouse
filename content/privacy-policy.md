@@ -45,8 +45,12 @@ Like every website, the company that hosts it may keep short records of visits, 
 internet (IP) address, the page you asked for, and your browser type. These records are used
 to keep the website running and safe.
 
-The website links to other websites, such as our Facebook page. When you follow a link, that
-website's own privacy policy applies.
+The website links to other websites, such as our Facebook page and Google Maps. When you
+follow a link, that website's own privacy policy applies.
+
+If you message us on Facebook Messenger, your message goes through Meta, under
+[Meta's privacy policy](https://www.facebook.com/privacy/policy/). We see your message and your
+Facebook name, and we use them only to reply to you and help you.
 
 ## The Bradford Connect app
 

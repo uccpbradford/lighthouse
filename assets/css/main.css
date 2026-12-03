@@ -169,6 +169,11 @@ h3 {
   font-style: italic;
 }
 
+.site-nav {
+  display: flex;
+  gap: 4px;
+}
+
 .site-nav a {
   display: inline-block;
   padding: 8px 12px;
@@ -447,6 +452,90 @@ th {
   }
 }
 
+/* Buttons, such as "Call" on the Contact page. */
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--primary-600);
+  color: light-dark(#fefeff, #121212);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--primary-700);
+  color: light-dark(#fefeff, #121212);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--primary-600);
+  outline-offset: 2px;
+}
+
+/* Contact page: three ways to reach us, side by side. */
+.lead {
+  max-width: 640px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.contact-ways {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 40px 32px;
+}
+
+.contact-ways li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--outline-200);
+}
+
+.contact-ways h2 {
+  margin: 8px 0 0;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.contact-value {
+  flex: 1;
+  margin: 0 0 12px;
+  font-style: normal;
+}
+
+.contact-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: light-dark(#e8f1fb, #1b2a3b);
+  color: var(--primary-600);
+}
+
+.contact-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-icon .filled {
+  fill: currentColor;
+  stroke: none;
+}
+
 /* Footer */
 
 .site-footer {
@@ -478,6 +567,34 @@ th {
 
 .site-footer a {
   color: var(--text-700);
+}
+
+/* On phones: logo and theme button on the first row, the menu below. */
+@media (max-width: 640px) {
+  .site-header .wrap {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .brand {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header-actions {
+    display: contents;
+  }
+
+  .theme-toggle {
+    order: 2;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin: 0 -12px;
+  }
 }
 
 @media (max-width: 480px) {
