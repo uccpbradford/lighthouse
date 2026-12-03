@@ -681,6 +681,110 @@ th {
   }
 }
 
+/* Home: the pickleball court, after the app. A soft green band, from
+   the logo's green, with a paddle and ball beside the text. */
+.court {
+  background: light-dark(#f2f8ec, #141c10);
+  border-top: 1px solid light-dark(#e2efd6, #23301b);
+}
+
+.court .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding-top: 72px;
+  padding-bottom: 80px;
+}
+
+.court-text {
+  max-width: 560px;
+}
+
+.court .eyebrow {
+  margin-top: 0;
+  color: light-dark(#3f7a1f, #a9d98a);
+}
+
+.court h2 {
+  margin: 8px 0 16px;
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.court p {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.button.button-court {
+  margin-top: 12px;
+  padding: 14px 28px;
+  background: light-dark(#3f7a1f, #8fc660);
+  color: light-dark(#ffffff, #141c10);
+  font-size: 17px;
+}
+
+.button.button-court:hover {
+  background: light-dark(#336619, #a9d98a);
+  color: light-dark(#ffffff, #141c10);
+}
+
+.button.button-court:focus-visible {
+  outline-color: light-dark(#3f7a1f, #8fc660);
+}
+
+.court-art {
+  flex: none;
+  width: 240px;
+  height: 240px;
+}
+
+.court-art-bg {
+  fill: light-dark(#ffffff, #1d2817);
+}
+
+/* The ball floats gently, unless the visitor turns motion off. */
+.court-ball {
+  animation: float 3.2s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .court-ball {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .court .wrap {
+    flex-direction: column-reverse;
+    gap: 28px;
+    padding-top: 48px;
+    padding-bottom: 56px;
+    text-align: center;
+  }
+
+  .court h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .court-art {
+    width: 160px;
+    height: 160px;
+  }
+}
+
 /* Buttons, such as "Call" on the Contact page. */
 .button {
   display: inline-block;
