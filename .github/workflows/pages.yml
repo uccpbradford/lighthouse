@@ -50,13 +50,13 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up GitHub Pages
-        id: pages
         uses: actions/configure-pages@v6
 
       - name: Build the site
-        # The address comes from GitHub Pages: uccpbradford.org once the
-        # custom domain is set, the github.io address until then.
-        run: hugo build --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # The address comes from baseURL in hugo.toml (https). GitHub's
+        # own address for the site is http, because Cloudflare, not
+        # GitHub, handles https for uccpbradford.org.
+        run: hugo build --gc --minify
 
       - name: Upload the built site
         uses: actions/upload-pages-artifact@v5
