@@ -2,29 +2,50 @@
   {{ with hugo.Data.worship }}
     <section class="worship" aria-labelledby="worship-title">
       <div class="wrap">
-        <div class="worship-head">
-          <svg class="cross" viewBox="0 0 24 32" aria-hidden="true">
-            <path d="M10 0h4v9h8v4h-8v19h-4V13H2V9h8z" />
-          </svg>
-          <p class="eyebrow">Join us in worship</p>
-          <h2 id="worship-title">Sunday Worship Services</h2>
-        </div>
-
-        <ol class="services">
-          {{ range .sunday }}
-            <li>
-              <p class="service-time">{{ .time }}<span>{{ .period }}</span></p>
-              <p class="service-name">{{ .name }}</p>
-            </li>
-          {{ end }}
-        </ol>
-
-        {{ with .midweek }}
-          <p class="midweek">
-            <span class="midweek-label">Midweek</span>
-            <span>{{ .day }} at <strong>{{ .time }}</strong> &middot; {{ .name }}</span>
-          </p>
+        {{- /* The photo of the main sanctuary, in the left column. Hugo makes
+               small WebP copies, so phones download a small file and big
+               screens get a sharp one. The JPEG is for old browsers. */}}
+        {{ with resources.Get "images/main-sanctuary.jpg" }}
+          {{- $photo := . }}
+          {{- $jpeg := .Resize "800x q75" }}
+          {{- $srcset := slice }}
+          {{- range slice 480 800 1200 }}
+            {{- $webp := $photo.Resize (printf "%dx webp q75" .) }}
+            {{- $srcset = $srcset | append (printf "%s %dw" $webp.RelPermalink .) }}
+          {{- end }}
+          <picture class="worship-photo">
+            <source type="image/webp" srcset="{{ delimit $srcset ", " }}"
+              sizes="(max-width: 860px) calc(100vw - 40px), 520px">
+            <img src="{{ $jpeg.RelPermalink }}" width="{{ $jpeg.Width }}" height="{{ $jpeg.Height }}"
+              alt="The cross on the stone wall above the altar in the main sanctuary" decoding="async">
+          </picture>
         {{ end }}
+
+        <div class="worship-info">
+          <div class="worship-head">
+            <svg class="cross" viewBox="0 0 24 32" aria-hidden="true">
+              <path d="M10 0h4v9h8v4h-8v19h-4V13H2V9h8z" />
+            </svg>
+            <p class="eyebrow">Join us in worship</p>
+            <h2 id="worship-title">Sunday Worship Services</h2>
+          </div>
+
+          <ol class="services">
+            {{ range .sunday }}
+              <li>
+                <p class="service-time">{{ .time }}<span>{{ .period }}</span></p>
+                <p class="service-name">{{ .name }}</p>
+              </li>
+            {{ end }}
+          </ol>
+
+          {{ with .midweek }}
+            <p class="midweek">
+              <span class="midweek-label">Midweek</span>
+              <span>{{ .day }} at <strong>{{ .time }}</strong> &middot; {{ .name }}</span>
+            </p>
+          {{ end }}
+        </div>
       </div>
     </section>
   {{ end }}

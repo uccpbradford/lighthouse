@@ -325,8 +325,9 @@ th {
 
 /*
  * Home: worship times. A warm band, like candlelight on stone, with
- * hymnal-style serif lettering. Each service is marked in one of the
- * logo's colors, like the panes of a stained-glass window.
+ * hymnal-style serif lettering. The photo of the main sanctuary is on the
+ * left and the service times are on the right. Each service is marked in
+ * one of the logo's colors, like the panes of a stained-glass window.
  */
 .worship {
   background: var(--warm);
@@ -334,8 +335,25 @@ th {
   padding: 72px 0 80px;
 }
 
-.worship-head {
-  text-align: center;
+.worship .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.worship-photo {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--warm-line);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 32px rgb(60 40 10 / 0.12);
+}
+
+.worship-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .cross {
@@ -363,20 +381,23 @@ th {
   letter-spacing: 0;
 }
 
+/* Each service is a row: time on the left, name on the right. */
 .services {
   list-style: none;
-  margin: 56px 0 0;
+  margin: 40px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 40px 28px;
+  gap: 16px;
 }
 
 .services li {
   --pane: var(--logo-yellow);
-  border-top: 4px solid var(--pane);
-  padding-top: 20px;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  align-items: center;
+  gap: 20px;
+  border-left: 4px solid var(--pane);
+  padding: 6px 0 6px 20px;
 }
 
 .services li:nth-child(3n + 2) {
@@ -388,18 +409,19 @@ th {
 }
 
 .service-time {
-  margin: 0 0 8px;
+  margin: 0;
   color: var(--text-900);
   font-family: var(--serif);
-  font-size: 44px;
-  line-height: 48px;
+  font-size: 36px;
+  line-height: 44px;
+  white-space: nowrap;
 }
 
 .service-time span {
   margin-left: 6px;
   color: var(--text-500);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
 }
@@ -415,16 +437,14 @@ th {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: center;
   gap: 4px 16px;
-  margin: 64px 0 0;
-  padding-top: 32px;
+  margin: 40px 0 0;
+  padding-top: 28px;
   border-top: 1px solid var(--warm-line);
   color: var(--text-700);
   font-family: var(--serif);
   font-size: 22px;
   line-height: 32px;
-  text-align: center;
 }
 
 .midweek strong {
@@ -440,10 +460,28 @@ th {
   text-transform: uppercase;
 }
 
-/* On phones, each service is a row: time on the left, name on the right. */
+/* On tablets and phones, the photo sits above the times. It is cut to a
+   wide shape around the cross, so the times are not pushed far down. */
+@media (max-width: 860px) {
+  .worship .wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .worship-photo img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+}
+
 @media (max-width: 640px) {
   .worship {
     padding: 48px 0 56px;
+  }
+
+  .worship .wrap {
+    gap: 32px;
   }
 
   .worship h2 {
@@ -452,24 +490,17 @@ th {
   }
 
   .services {
-    margin-top: 36px;
-    grid-template-columns: 1fr;
+    margin-top: 28px;
     gap: 12px;
   }
 
   .services li {
-    display: grid;
     grid-template-columns: 116px 1fr;
-    align-items: center;
     gap: 16px;
-    border-top: 0;
-    border-left: 4px solid var(--pane);
     padding: 8px 0 8px 16px;
-    text-align: left;
   }
 
   .service-time {
-    margin: 0;
     font-size: 30px;
     line-height: 36px;
   }
@@ -480,7 +511,7 @@ th {
   }
 
   .midweek {
-    margin-top: 40px;
+    margin-top: 32px;
     padding-top: 24px;
     font-size: 19px;
     line-height: 28px;
