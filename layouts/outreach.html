@@ -1,0 +1,35 @@
+{{ define "main" }}
+  <div class="wrap content outreach-intro">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+
+  {{- /* One band per church. Each band has its own color, background and
+         photo side, set in main.css by its place in the list. */}}
+  {{- range $i, $c := hugo.Data.outreach.church }}
+  {{- $id := printf "church-%d" (add $i 1) }}
+  <section class="outreach-church" aria-labelledby="{{ $id }}">
+    <div class="wrap">
+      {{- with and $c.photo (resources.Get $c.photo) }}
+      {{- $img := .Fill "1200x900 Center webp" }}
+      <img class="outreach-photo" src="{{ $img.RelPermalink }}" alt="" width="600" height="450" loading="lazy">
+      {{- else }}
+      {{- /* A plain church shape until we have a real photo. */}}
+      <span class="outreach-photo outreach-photo-empty" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M11 1h2v3h2v2h-2v2.2l6 4.3V23h-5v-5a2 2 0 0 0-4 0v5H5V12.5l6-4.3V6H9V4h2Z"/></svg>
+      </span>
+      {{- end }}
+      <div class="outreach-text">
+        <p class="eyebrow">Outreach church {{ add $i 1 }}</p>
+        <h2 id="{{ $id }}">{{ $c.name }}</h2>
+        <h3>About the church</h3>
+        {{- range $c.about }}
+        <p>{{ . }}</p>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{ with .Content }}<div class="wrap content">{{ . }}</div>{{ end }}
+{{ end }}
