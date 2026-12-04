@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <div class="wrap content leaders-intro">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+
+  {{- /* The pastors: a warm band, like the worship times on the home page. */}}
+  <section class="leaders leaders-pastoral" aria-labelledby="pastoral-team">
+    <div class="wrap">
+      <svg class="cross" viewBox="0 0 24 32" aria-hidden="true">
+        <path d="M10 0h4v9h8v4h-8v19h-4V13H2V9h8z" />
+      </svg>
+      <p class="eyebrow">Shepherding the flock</p>
+      <h2 id="pastoral-team">Pastoral Team</h2>
+      {{ partial "leader-list.html" site.Data.leadership.pastoral }}
+    </div>
+  </section>
+
+  {{- /* The council: lighter cards, marked in the logo's colors. */}}
+  <section class="leaders leaders-council" aria-labelledby="church-council">
+    <div class="wrap">
+      <p class="eyebrow">Serving together</p>
+      <h2 id="church-council">Church Council</h2>
+      {{ partial "leader-list.html" site.Data.leadership.council }}
+    </div>
+  </section>
+
+  {{ with .Content }}<div class="wrap content">{{ . }}</div>{{ end }}
+{{ end }}

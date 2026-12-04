@@ -1,0 +1,19 @@
+{{- /* A grid of people, each with a photo, name and role.
+       Takes a list from data/leadership.toml. */ -}}
+<ul class="leader-list">
+  {{- range . }}
+  <li>
+    {{- with and .photo (resources.Get .photo) }}
+    {{- $img := .Fill "480x480 Center webp" }}
+    <img class="leader-photo" src="{{ $img.RelPermalink }}" alt="" width="240" height="240" loading="lazy">
+    {{- else }}
+    {{- /* A plain person shape until we have a real photo. */}}
+    <span class="leader-photo leader-photo-empty" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>
+    </span>
+    {{- end }}
+    <h3>{{ .name }}</h3>
+    <p class="leader-role">{{ .role }}</p>
+  </li>
+  {{- end }}
+</ul>

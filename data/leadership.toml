@@ -1,0 +1,52 @@
+# The people shown on the Leadership page.
+# Names and roles are placeholders for now. Replace them when we have
+# the real ones. To add a photo, put it in assets/images/ and set
+# photo = 'images/your-photo.jpg'. With no photo, a plain picture shows.
+
+[[pastoral]]
+name = 'Pastor Name'
+role = 'Role Name'
+
+[[pastoral]]
+name = 'Pastor Name'
+role = 'Role Name'
+
+[[pastoral]]
+name = 'Pastor Name'
+role = 'Role Name'
+
+[[pastoral]]
+name = 'Pastor Name'
+role = 'Role Name'
+
+[[pastoral]]
+name = 'Pastor Name'
+role = 'Role Name'
+
+[[pastoral]]
+name = 'Pastor Name'
+role = 'Role Name'
+
+[[council]]
+name = 'Council Member Name'
+role = 'Role Name'
+
+[[council]]
+name = 'Council Member Name'
+role = 'Role Name'
+
+[[council]]
+name = 'Council Member Name'
+role = 'Role Name'
+
+[[council]]
+name = 'Council Member Name'
+role = 'Role Name'
+
+[[council]]
+name = 'Council Member Name'
+role = 'Role Name'
+
+[[council]]
+name = 'Council Member Name'
+role = 'Role Name'

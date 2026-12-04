@@ -912,6 +912,180 @@ th {
   stroke: none;
 }
 
+/* Leadership page: the pastoral team and the church council. */
+.leaders-intro {
+  padding-bottom: 48px;
+}
+
+.leaders h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 600;
+}
+
+.leader-list {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 48px 32px;
+}
+
+.leader-list h3 {
+  margin: 0;
+}
+
+.leader-role {
+  margin: 4px 0 0;
+}
+
+.leader-photo {
+  display: block;
+  object-fit: cover;
+}
+
+/* A plain person shape until we have a real photo. */
+.leader-photo-empty {
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+}
+
+.leader-photo-empty svg {
+  width: 70%;
+  height: 70%;
+  margin-bottom: -6%;
+  fill: currentColor;
+}
+
+/*
+ * The pastors: a warm band with serif names, like the worship times on
+ * the home page. Big round photos, each in a thin gold ring.
+ */
+.leaders-pastoral {
+  background: var(--warm);
+  border-top: 1px solid var(--warm-line);
+  border-bottom: 1px solid var(--warm-line);
+  padding: 72px 0 80px;
+  text-align: center;
+}
+
+.leaders-pastoral .leader-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.leaders-pastoral .leader-photo {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  outline: 6px solid var(--warm);
+  outline-offset: -8px;
+}
+
+.leaders-pastoral .leader-photo-empty {
+  background: var(--warm-line);
+  color: light-dark(#d9ccaa, #4a4132);
+}
+
+.leaders-pastoral h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.leaders-pastoral .leader-role {
+  color: var(--gold);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/*
+ * The council: plain cards on the page, each with a strip of one of the
+ * logo's colors along the top. Smaller, square photos with soft corners.
+ */
+.leaders-council {
+  padding: 72px 0 80px;
+}
+
+.leaders-council .eyebrow {
+  color: var(--primary-600);
+}
+
+.leaders-council .leader-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.leaders-council li {
+  --pane: var(--logo-yellow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--outline-200);
+  border-top: 4px solid var(--pane);
+  border-radius: var(--radius-sm);
+  background: var(--page);
+}
+
+.leaders-council li:nth-child(3n + 2) {
+  --pane: var(--logo-blue);
+}
+
+.leaders-council li:nth-child(3n) {
+  --pane: var(--logo-green);
+}
+
+.leaders-council .leader-photo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+}
+
+.leaders-council .leader-photo-empty {
+  background: var(--tint);
+  color: var(--outline-200);
+}
+
+.leaders-council h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.leaders-council .leader-role {
+  color: var(--primary-600);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@media (max-width: 860px) {
+  .leaders-pastoral .leader-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .leaders h2 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .leaders-pastoral .leader-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Footer */
 
 .site-footer {
