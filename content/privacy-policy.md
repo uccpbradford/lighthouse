@@ -179,9 +179,11 @@ Under the Data Privacy Act, you have the right to:
 - **complain** to the [National Privacy Commission](https://privacy.gov.ph/) if you think we
   have misused it.
 
-To use any of these rights, or to delete your account, call us on
-[(032) 255 1266](tel:+63322551266) or speak to the church office. We may ask you to confirm who
-you are first.
+You can delete your account yourself in the app. See
+[Delete your account](/delete-account/) for the steps, and for what is deleted and kept.
+
+To use any of your other rights, call us on [(032) 255 1266](tel:+63322551266) or speak to the
+church office. We may ask you to confirm who you are first.
 
 ## Children
 
