@@ -36,9 +36,8 @@ Your account is deleted at once, and the app signs you out.
 
 ## What is kept
 
-- **Posts you wrote** stay, with no name on them.
-- **Confirmed court bookings that have already started** stay in the church's records, without
-  your name. We keep them for our accounts, as the law requires.
+**Confirmed court bookings that have already started** stay in the church's records, without
+your name. We keep them for our accounts, as the law requires.
 
 Nothing else is kept. To learn more about how we use your information, read our
 [Privacy Policy](/privacy-policy/).
